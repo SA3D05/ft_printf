@@ -1,30 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstadd_back_bonus.c                             :+:      :+:    :+:   */
+/*   put_str.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/17 15:59:36 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/24 17:16:29 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 13:46:12 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 13:46:12 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	ft_lstadd_back(t_list **lst, t_list *new)
+void	ft_putstr(char *str, size_t *printed_chars)
 {
-	t_list	*temp;
+	size_t i;
 
-	if (!lst || !new)
-		return ;
-	if (!*lst)
+	if (!str)
 	{
-		*lst = new;
-		return ;
+		ft_putstr("(null)", printed_chars);
+		return;
 	}
-	temp = *lst;
-	while (temp->next)
-		temp = temp->next;
-	temp->next = new;
+	i = 0;
+	while (str[i])
+	{
+		ft_putchar(str[i], printed_chars);
+		i++;
+	}
 }

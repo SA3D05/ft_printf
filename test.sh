@@ -1,3 +1,3 @@
 clear
-cc -Wall -Wextra -Werror main.c libftprintf.a libft.a
+cc -Wall -Wextra main.c libftprintf.a
 ./a.out

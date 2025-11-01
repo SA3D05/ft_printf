@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/14 10:45:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/23 14:03:55 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 11:21:00 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 11:21:00 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-size_t	ft_strlen(const char *s)
+int	ft_strlen(const char *s)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (s[i])

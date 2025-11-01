@@ -1,18 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*   ft_puchar.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/17 12:26:58 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/18 17:48:04 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 13:55:30 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 13:55:30 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	ft_putchar_fd(char c, int fd)
+void	ft_putchar(char c, size_t *printed_chars)
 {
-	write(fd, &c, 1);
+	write(1, &c, 1);
+	*printed_chars += 1;
 }

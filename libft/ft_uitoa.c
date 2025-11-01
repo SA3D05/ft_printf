@@ -1,30 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/15 11:25:55 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/25 10:12:40 by satifi           ###   ########.fr       */
+/*   Created: 2025/10/16 21:37:03 by satifi            #+#    #+#             */
+/*   Updated: 2025/10/18 17:46:40 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+static void	convert(unsigned int n, char *str, size_t *i)
 {
-	size_t			i;
-	unsigned char	*temp_dest;
-	unsigned char	*temp_src;
-
-	temp_dest = (unsigned char *) dest;
-	temp_src = (unsigned char *) src;
-	i = 0;
-	while (i < n)
+	if (n > 0)
 	{
-		temp_dest[i] = temp_src[i];
-		i++;
+		convert(n / 10, str, i);
+		str[*i] = n % 10 + '0';
+		*i += 1;
 	}
-	return (dest);
+}
+
+char	*ft_uitoa(unsigned int n)
+{
+	char	str[11];
+	size_t	i;
+
+	ft_bzero(str, 11);
+	i = 0;
+	if (n == 0)
+		str[i++] = '0';
+	else
+		convert(n, str, &i);
+	str[i] = '\0';
+	return (ft_strdup(str, 11));
 }

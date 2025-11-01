@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/14 11:59:54 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/23 13:55:18 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 11:16:11 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 11:16:11 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
 int	ft_isdigit(int c)
 {

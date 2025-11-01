@@ -1,9 +1,5 @@
 #include "ft_printf.h"
 
-// printf new version
-// 	   |
- // "|%5d|\n"
-
 int ft_printf(const char *format, ...)
 {
 	va_list	args;
@@ -19,13 +15,12 @@ int ft_printf(const char *format, ...)
 		{
 			i++;
             if (format[i] == '%')
-				skip_doble_persent(&i, &printed_chars);
-            
-			else if (!after_persent(format, &i, &args, &printed_chars))
+				skip_double_persent(&i, &printed_chars);
+			else if (!parser(format, &i, &args, &printed_chars))
 				return -1;
 		}
 		else
-			put_char(format[i++], &printed_chars);
+			ft_putchar(format[i++], &printed_chars);
 	}
 	va_end(args);
 	return printed_chars;

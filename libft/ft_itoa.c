@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/16 21:37:03 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/18 17:46:40 by satifi           ###   ########.fr       */
+/*   Created: 2025-11-01 09:32:03 by satifi            #+#    #+#             */
+/*   Updated: 2025-11-01 09:32:03 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
 static void	convert(long nbr, char *str, size_t *i)
 {
@@ -22,16 +22,6 @@ static void	convert(long nbr, char *str, size_t *i)
 	}
 }
 
-static void	empty_str(char *str, size_t size)
-
-{
-	size_t	i;
-
-	i = 0;
-	while (i < size)
-		str[i++] = '\0';
-}
-
 char	*ft_itoa(int n)
 {
 	int		sign;
@@ -39,7 +29,7 @@ char	*ft_itoa(int n)
 	long	nbr;
 	size_t	i;
 
-	empty_str(str, 12);
+	ft_bzero(str, 12);
 	sign = 1;
 	nbr = n;
 	i = 0;
@@ -55,5 +45,5 @@ char	*ft_itoa(int n)
 	else
 		convert(nbr, str, &i);
 	str[i] = '\0';
-	return (ft_strdup(str));
+	return (ft_strdup(str, 12));
 }

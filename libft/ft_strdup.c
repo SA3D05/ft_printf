@@ -3,27 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/15 10:11:05 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/24 15:09:07 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 11:23:38 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 11:23:38 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
-char	*ft_strdup(const char *s)
+char	*ft_strdup(const char *s, int n)
 {
-	size_t		i;
-	size_t		len;
+	int			i;
 	char		*result;
+	int			len;
 
-	i = 0;
+	if (!s)
+		return (NULL);
 	len = ft_strlen(s);
-	result = malloc(len + 1);
+	i = 0;
+	if (n > len)
+		n = len;
+	result = malloc(n + 1);
 	if (result == NULL)
 		return (NULL);
-	while (s[i])
+	while (s[i] && i < n)
 	{
 		result[i] = s[i];
 		i++;

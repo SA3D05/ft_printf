@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/15 11:15:37 by satifi            #+#    #+#             */
-/*   Updated: 2025/10/24 14:55:21 by satifi           ###   ########.fr       */
+/*   Created: 2025-10-31 11:07:44 by satifi            #+#    #+#             */
+/*   Updated: 2025-10-31 11:07:44 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../ft_printf.h"
 
 void	ft_bzero(void *s, size_t n)
 {
