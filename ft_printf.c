@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/01 15:03:29 by satifi            #+#    #+#             */
+/*   Updated: 2025/11/02 20:32:15 by satifi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int ft_printf(const char *format, ...)
@@ -14,9 +26,7 @@ int ft_printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-            if (format[i] == '%')
-				skip_double_persent(&i, &printed_chars);
-			else if (!parser(format, &i, &args, &printed_chars))
+			if (!parser(format, &i, &args, &printed_chars))
 				return -1;
 		}
 		else

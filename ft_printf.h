@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-31 11:13:43 by satifi            #+#    #+#             */
-/*   Updated: 2025-10-31 11:13:43 by satifi           ###   ########.fr       */
+/*   Created: 2025/10/31 11:13:43 by satifi            #+#    #+#             */
+/*   Updated: 2025/11/02 16:30:00 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ typedef struct s_flag
     int     last_zeros;
     int     one_space;
     int     dot;
+    int     is_big;
+    int     hash;
 }   t_flag;
 
 // main fun
@@ -43,6 +45,7 @@ void	put_zeros(int nbr, size_t *printed_chars, t_flag info);
 void	count_spaces(const char *format, size_t *i, t_flag *info);
 void	count_last_zeros(const char *format, size_t *i, t_flag *info);
 int		count_nbr_len(long nb);
+int		count_unbr_len(unsigned long nb);
 int		ft_atoi(const char *str);
 
 // void	put_hex(unsigned long nb, char *hex, size_t *printed_chars);
@@ -58,6 +61,8 @@ void	specifier_d(va_list *args, size_t *printed_chars, t_flag info);
 void	specifier_c(va_list *args, size_t *printed_chars, t_flag info);
 void	specifier_s(va_list *args, size_t *printed_chars, t_flag info);
 void	specifier_u(va_list *args, size_t *printed_chars, t_flag info);
+void	specifier_p(va_list *args, size_t *printed_chars, t_flag info);
+void	specifier_x(va_list *args, size_t *printed_chars, t_flag info);
 
 int		ft_strlen(const char *s);
 int		specifier_handeler(const char *format, size_t *i, va_list *args, size_t *printed_chars, t_flag info);

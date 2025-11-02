@@ -9,8 +9,8 @@ SRC =	ft_printf.c utils.c libft/ft_putnbr.c specifiers/specifier_c.c \
 		specifiers/specifier_d.c specifiers/specifier_s.c specifiers/specifier_u.c \
 		parsing.c libft/ft_atoi.c libft/ft_bzero.c libft/ft_isdigit.c libft/ft_uitoa.c \
 		libft/ft_itoa.c libft/ft_putchar.c libft/ft_strlen.c libft/ft_strdup.c libft/ft_putstr.c \
-		specifiers/specifiers_utils.c 
-
+		specifiers/specifiers_utils.c specifiers/specifier_p.c specifiers/specifier_x.c
+ 
 
 OBJ = $(SRC:.c=.o)
 

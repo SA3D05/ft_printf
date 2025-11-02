@@ -21,7 +21,7 @@ void skip_double_persent(size_t *i, size_t *printed_chars)
 
 int count_nbr_len(long n)
 {
-	long	len;
+	int	len;
 
 	if (n == 0)
 		return 1;
@@ -31,6 +31,21 @@ int count_nbr_len(long n)
 		n *= -1;
 		len += 1;
 	}
+	while (n != 0)
+	{
+		n /= 10;
+		len++;
+	}
+	return len;
+}
+
+int count_unbr_len(unsigned long n)
+{
+	int	len;
+
+	if (n == 0)
+		return 1;
+	len = 0;
 	while (n != 0)
 	{
 		n /= 10;
