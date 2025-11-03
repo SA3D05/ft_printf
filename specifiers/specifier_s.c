@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   specifier_s.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: satifi <marvin@42.fr>                      #+#  +:+       +#+        */
+/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025-10-31 11:34:25 by satifi            #+#    #+#             */
-/*   Updated: 2025-10-31 11:34:25 by satifi           ###   ########.fr       */
+/*   Created: 2025/10/31 11:34:25 by satifi            #+#    #+#             */
+/*   Updated: 2025/11/03 08:43:37 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	put_dot(char *str, size_t *printed_chars, t_flag info)
 {
-	char *result;
+	char	*result;
 
 	if (!str)
 	{
@@ -57,7 +57,6 @@ static void	put_reverse_spaces(char *str, size_t *printed_chars, t_flag info)
 	}
 	ft_putstr(str, printed_chars);
 	put_charset(' ', info.spaces - ft_strlen(str), printed_chars);
-
 }
 
 void	specifier_s(va_list *args, size_t *printed_chars, t_flag info)
@@ -75,5 +74,4 @@ void	specifier_s(va_list *args, size_t *printed_chars, t_flag info)
 		put_reverse_spaces(str, printed_chars, info);
 	else
 		ft_putstr(str, printed_chars);
-	
 }

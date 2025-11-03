@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 15:03:29 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/02 20:32:15 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/03 08:57:12 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int ft_printf(const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	size_t	i;
@@ -27,11 +27,11 @@ int ft_printf(const char *format, ...)
 		{
 			i++;
 			if (!parser(format, &i, &args, &printed_chars))
-				return -1;
+				return (-1);
 		}
 		else
 			ft_putchar(format[i++], &printed_chars);
 	}
 	va_end(args);
-	return printed_chars;
+	return (printed_chars);
 }
