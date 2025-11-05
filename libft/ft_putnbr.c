@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 13:57:42 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 10:42:47 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:54:17 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	ft_putnbr(long nbr, size_t *printed_chars)
+void	ft_putnbr(long nbr, long *printed_chars)
 {
 	if (nbr == 0)
 	{

@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 11:52:29 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 09:10:18 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:30:24 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-static void	put_empty_ptr(t_flag info, size_t *printed_chars)
+static void	put_empty_ptr(t_flag info, long *printed_chars)
 {
 	if (info.spaces && !info.reverse)
 		put_charset(' ', info.spaces - ft_strlen("(nil)"), printed_chars);
@@ -22,7 +22,7 @@ static void	put_empty_ptr(t_flag info, size_t *printed_chars)
 	return ;
 }
 
-static void	put_pnumber(void *ptr, size_t *printed_chars)
+static void	put_pnumber(void *ptr, long *printed_chars)
 {
 	char	result[17];
 	int		i;
@@ -30,11 +30,11 @@ static void	put_pnumber(void *ptr, size_t *printed_chars)
 	i = 0;
 	ft_bzero(result, 17);
 	ft_putstr("0x", printed_chars);
-	put_phex((unsigned long)ptr, "0123456789abcdef", result, &i);
+	put_hex((unsigned long)ptr, "0123456789abcdef", result, &i);
 	ft_putstr(result, printed_chars);
 }
 
-void	specifier_p(va_list *args, size_t *printed_chars, t_flag info)
+void	specifier_p(va_list *args, long *printed_chars, t_flag info)
 {
 	void	*ptr;
 

@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:34:19 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 08:43:59 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:53:33 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	specifier_u(va_list *args, size_t *printed_chars, t_flag info)
+void	specifier_u(va_list *args, long *printed_chars, t_flag info)
 {
 	unsigned int		nbr;
 

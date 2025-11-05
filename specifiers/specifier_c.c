@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:33:41 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/02 20:49:44 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:24:54 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	specifier_c(va_list *args, size_t *printed_chars, t_flag info)
+void	specifier_c(va_list *args, long *printed_chars, t_flag info)
 {
 	char	result;
 

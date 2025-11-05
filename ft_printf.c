@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/01 15:03:29 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 08:57:12 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:52:50 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	size_t	i;
-	size_t	printed_chars;
+	long	printed_chars;
 
 	printed_chars = 0;
 	va_start(args, format);
@@ -26,11 +26,12 @@ int	ft_printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-			if (!parser(format, &i, &args, &printed_chars))
-				return (-1);
+			parser(format, &i, &args, &printed_chars);
 		}
 		else
 			ft_putchar(format[i++], &printed_chars);
+		if (printed_chars == -1)
+			return (-1);
 	}
 	va_end(args);
 	return (printed_chars);

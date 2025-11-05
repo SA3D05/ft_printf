@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/31 11:34:55 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 10:44:14 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 11:48:01 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ static void	skip_signes(const char *format, t_flag *info)
 			info->plus = 1;
 		else if (format[*info->i] == '#')
 			info->hash = 1;
+		else if (format[*info->i] == ' ')
+			info->one_space = 1;
 		*info->i += 1;
 	}
 }
@@ -38,27 +40,21 @@ static void	count_first_zeros(const char *format, t_flag *info)
 		*info->i += 1;
 }
 
-static void	skip_spaces(const char *format, t_flag *info)
-{
-	info->one_space = 1;
-	while (format[*info->i] == ' ')
-		*info->i += 1;
-}
-
-int	parser(const char *format, size_t *i, va_list *args, size_t *printed_chars)
+void	parser(const char *format, size_t *i,
+			va_list *args, long *printed_chars)
 {
 	t_flag	info;
+	size_t	old_i;
 
 	ft_bzero(&info, sizeof(info));
 	info.i = i;
+	old_i = *i;
 	if (format[*info.i] == '%')
 	{
 		ft_putchar('%', printed_chars);
 		*info.i += 1;
-		return (1);
+		return ;
 	}
-	if (format[*info.i] == ' ')
-		skip_spaces(format, &info);
 	skip_signes(format, &info);
 	if (format[*info.i] == '0')
 		count_first_zeros(format, &info);
@@ -66,14 +62,11 @@ int	parser(const char *format, size_t *i, va_list *args, size_t *printed_chars)
 		count_spaces(format, &info);
 	if (format[*info.i] == '.')
 		count_last_zeros(format, &info);
-	if (!specifier_handeler(format, args, printed_chars, info))
-		return (0);
-	else
-		return (1);
+	specifier_handeler(format, args, printed_chars, info);
 }
 
-int	specifier_handeler(const char *format, va_list *args,
-			size_t *printed_chars, t_flag info)
+void	specifier_handeler(const char *format, va_list *args,
+			long *printed_chars, t_flag info)
 {
 	if (format[*info.i] == 'd' || format[*info.i] == 'i')
 		specifier_d(args, printed_chars, info);
@@ -85,16 +78,16 @@ int	specifier_handeler(const char *format, va_list *args,
 		specifier_u(args, printed_chars, info);
 	else if (format[*info.i] == 'p')
 		specifier_p(args, printed_chars, info);
-	else if (format[*info.i] == 'x')
+	else if (format[*info.i] == 'x' || format[*info.i] == 'X')
 	{
-		info.is_big = 0;
+		if (format[*info.i] == 'X')
+			info.is_big = 1;
 		specifier_x(args, printed_chars, info);
 	}
-	else if (format[*info.i] == 'X')
+	else
 	{
-		info.is_big = 1;
-		specifier_x(args, printed_chars, info);
+		ft_putchar('%', printed_chars);
+		ft_putchar(format[*info.i], printed_chars);
 	}
 	*info.i += 1;
-	return (1);
 }

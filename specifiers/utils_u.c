@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 08:23:59 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 09:12:18 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:29:57 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	put_uzeros(unsigned int nbr, size_t *printed_chars, t_flag info)
+void	put_uzeros(unsigned int nbr, long *printed_chars, t_flag info)
 {
 	int		spaces;
 	char	*result;
@@ -30,7 +30,7 @@ void	put_uzeros(unsigned int nbr, size_t *printed_chars, t_flag info)
 	free(result);
 }
 
-void	put_uspaces(unsigned int nbr, size_t *printed_chars, t_flag info)
+void	put_uspaces(unsigned int nbr, long *printed_chars, t_flag info)
 {
 	int		spaces;
 	char	*result;
@@ -42,7 +42,7 @@ void	put_uspaces(unsigned int nbr, size_t *printed_chars, t_flag info)
 	free(result);
 }
 
-void	put_reverse_uspaces(unsigned int nbr, size_t *printed_chars,
+void	put_reverse_uspaces(unsigned int nbr, long *printed_chars,
 							t_flag info)
 {
 	int		spaces;
@@ -55,7 +55,7 @@ void	put_reverse_uspaces(unsigned int nbr, size_t *printed_chars,
 	free(result);
 }
 
-void	put_udot(unsigned int nbr, size_t *printed_chars, t_flag info)
+void	put_udot(unsigned int nbr, long *printed_chars, t_flag info)
 {
 	int		zeros;
 	int		spaces;
@@ -82,7 +82,7 @@ void	put_udot(unsigned int nbr, size_t *printed_chars, t_flag info)
 	free(result);
 }
 
-void	put_unumber(unsigned int nbr, size_t *printed_chars)
+void	put_unumber(unsigned int nbr, long *printed_chars)
 {
 	char	*result;
 

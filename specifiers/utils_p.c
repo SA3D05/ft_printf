@@ -6,13 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/03 08:08:00 by satifi            #+#    #+#             */
-/*   Updated: 2025/11/03 08:49:50 by satifi           ###   ########.fr       */
+/*   Updated: 2025/11/04 10:52:34 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
 
-void	put_pspaces(void *ptr, size_t *printed_chars, t_flag info)
+void	put_pspaces(void *ptr, long *printed_chars, t_flag info)
 {
 	int				spaces;
 	char			result[17];
@@ -20,7 +20,7 @@ void	put_pspaces(void *ptr, size_t *printed_chars, t_flag info)
 
 	ft_bzero(result, 17);
 	i = 0;
-	put_phex((unsigned long)ptr, "0123456789abcdef", result, &i);
+	put_hex((unsigned long)ptr, "0123456789abcdef", result, &i);
 	if (info.first_zeros)
 		info.spaces = info.first_zeros;
 	spaces = info.spaces - ft_strlen(result) - info.plus - 2 ;
@@ -31,7 +31,7 @@ void	put_pspaces(void *ptr, size_t *printed_chars, t_flag info)
 	ft_putstr(result, printed_chars);
 }
 
-void	put_reverse_pspaces(void *ptr, size_t *printed_chars, t_flag info)
+void	put_reverse_pspaces(void *ptr, long *printed_chars, t_flag info)
 {
 	int				spaces;
 	char			result[17];
@@ -39,7 +39,7 @@ void	put_reverse_pspaces(void *ptr, size_t *printed_chars, t_flag info)
 
 	ft_bzero(result, 17);
 	i = 0;
-	put_phex((unsigned long)ptr, "0123456789abcdef", result, &i);
+	put_hex((unsigned long)ptr, "0123456789abcdef", result, &i);
 	if (info.first_zeros)
 		info.spaces = info.first_zeros;
 	spaces = info.spaces - ft_strlen(result) - info.plus - 2;
@@ -50,7 +50,7 @@ void	put_reverse_pspaces(void *ptr, size_t *printed_chars, t_flag info)
 	put_charset(' ', spaces, printed_chars);
 }
 
-void	put_pzeros(void *ptr, size_t *printed_chars, t_flag info)
+void	put_pzeros(void *ptr, long *printed_chars, t_flag info)
 {
 	int				spaces;
 	char			result[17];
@@ -58,7 +58,7 @@ void	put_pzeros(void *ptr, size_t *printed_chars, t_flag info)
 
 	ft_bzero(result, 17);
 	i = 0;
-	put_phex((unsigned long)ptr, "0123456789abcdef", result, &i);
+	put_hex((unsigned long)ptr, "0123456789abcdef", result, &i);
 	if (info.first_zeros)
 		info.spaces = info.first_zeros;
 	if (info.last_zeros)
@@ -71,7 +71,7 @@ void	put_pzeros(void *ptr, size_t *printed_chars, t_flag info)
 	ft_putstr(result, printed_chars);
 }
 
-void	put_pdot(void *ptr, size_t *printed_chars, t_flag info)
+void	put_pdot(void *ptr, long *printed_chars, t_flag info)
 {
 	int		zeros;
 	int		spaces;
@@ -80,7 +80,7 @@ void	put_pdot(void *ptr, size_t *printed_chars, t_flag info)
 
 	ft_bzero(result, 17);
 	i = 0;
-	put_phex((unsigned long)ptr, "0123456789abcdef", result, &i);
+	put_hex((unsigned long)ptr, "0123456789abcdef", result, &i);
 	if (info.last_zeros > ft_strlen(result))
 		zeros = info.last_zeros - ft_strlen(result);
 	else
